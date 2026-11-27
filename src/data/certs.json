@@ -1,6 +1,22 @@
 {
   "earned": [
     {
+      "title": "CJCA: Certified Junior Cybersecurity Associate",
+      "issuer": "Hack The Box",
+      "badge": "HTB",
+      "date": "Uitgegeven 27 nov 2026",
+      "date_en": "Issued 27 Nov 2026",
+      "credential": "Certificaat-ID · HTBCERT-6426CC3600",
+      "credential_en": "Certificate ID · HTBCERT-6426CC3600",
+      "desc": "Hands-on examen met fundament in offensieve én defensieve vaardigheden; de opstap naar de CPTS-track.",
+      "desc_en": "Hands-on exam covering offensive and defensive fundamentals; the stepping stone to the CPTS track.",
+      "verifyUrl": "https://www.hackthebox.com/achievement/certification",
+      "image": "/media/certs/cjca.png",
+      "cert": "/media/certs/cjca.pdf",
+      "status": "Behaald",
+      "status_en": "Earned"
+    },
+    {
       "title": "eJPT: Junior Penetration Tester",
       "issuer": "eLearnSecurity · INE",
       "badge": "INE",
@@ -51,27 +67,15 @@
   ],
   "pursuing": [
     {
-      "title": "CJCA: Junior Cybersecurity Associate",
-      "issuer": "Hack The Box",
-      "badge": "HTB",
-      "meta": "Verwacht nov 2026",
-      "meta_en": "Expected Nov 2026",
-      "desc": "Fundament in defensieve en offensieve basisvaardigheden; de opstap naar de CPTS-track.",
-      "desc_en": "Foundation in defensive and offensive basics; the stepping stone to the CPTS track.",
-      "badgeLabel": "In uitvoering",
-      "badgeLabel_en": "In progress",
-      "progress": 95
-    },
-    {
       "title": "CPTS: Penetration Testing Specialist",
       "issuer": "Hack The Box",
       "badge": "HTB",
-      "meta": "De grote volgende stap",
-      "meta_en": "The big next step",
+      "meta": "Volgende stap, nu CJCA binnen is",
+      "meta_en": "Next up, now that CJCA is done",
       "desc": "Volledige, hands-on pentest-certificering met een realistische rapportage-opdracht.",
       "desc_en": "A full, hands-on pentest certification with a realistic reporting assignment.",
-      "badgeLabel": "Gepland",
-      "badgeLabel_en": "Planned",
+      "badgeLabel": "In uitvoering",
+      "badgeLabel_en": "In progress",
       "progress": 0
     },
     {
