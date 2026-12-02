@@ -1,0 +1,65 @@
+/* Falaq app pages (support, privacy). Everything is scoped to body.falaq so the portfolio styles stay untouched.
+   The site-wide tokens (--bg, --surface, --fg ...) are remapped here so the shared header/footer match too. */
+body.falaq{
+  --f-bg:#FFFAF3; --f-card:#FFFFFF; --f-border:#EADCC6; --f-highlight:#FFF3E0;
+  --f-text:#1B1B2F; --f-muted:#5C5A6B; --f-accent:#C8461A;
+  --f-btn-bg:#FF6B35; --f-btn-fg:#1B1B2F; --f-horizon:#1B1B2F;
+  --bg:var(--f-bg); --surface:var(--f-card); --surface-2:var(--f-highlight);
+  --fg:var(--f-text); --muted:var(--f-muted); --border:var(--f-border); --faint:var(--f-border);
+  --accent:var(--f-accent);
+  background:var(--f-bg); color:var(--f-text);
+  font-family:"Readex Pro",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body.falaq{
+    --f-bg:#14141F; --f-card:#1E1E2E; --f-border:#33334A; --f-highlight:#2A2438;
+    --f-text:#FFF3E0; --f-muted:#B9B4C6; --f-accent:#FF7A45;
+    --f-btn-bg:#FF7A45; --f-btn-fg:#1B1B2F; --f-horizon:#FFF3E0;
+  }
+}
+:root[data-theme="dark"] body.falaq{
+  --f-bg:#14141F; --f-card:#1E1E2E; --f-border:#33334A; --f-highlight:#2A2438;
+  --f-text:#FFF3E0; --f-muted:#B9B4C6; --f-accent:#FF7A45;
+  --f-btn-bg:#FF7A45; --f-btn-fg:#1B1B2F; --f-horizon:#FFF3E0;
+}
+
+/* The language switch is per route on these pages, so the portfolio's client-side NL/EN toggle is hidden. */
+body.falaq .tn-lang,body.falaq .tn-divider{display:none}
+
+.falaq-page{max-width:720px;margin:0 auto;padding:40px 20px 72px;font-weight:400;line-height:1.65}
+.falaq-page h1,.falaq-page h2,.falaq-page h3{font-family:inherit;font-weight:600;color:var(--f-text);letter-spacing:0;text-transform:none}
+.falaq-page h1{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0 0 12px}
+.falaq-page h2{font-size:22px;line-height:1.3;margin:44px 0 16px}
+.falaq-page h3{font-size:17px;line-height:1.4;margin:0 0 8px}
+.falaq-page p{margin:0 0 12px;color:var(--f-text)}
+.falaq-page a{color:var(--f-accent);text-underline-offset:3px}
+.falaq-page a:focus-visible,.falaq-btn:focus-visible,.falaq-lang a:focus-visible{outline:3px solid var(--f-accent);outline-offset:3px}
+
+.falaq-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.falaq-mark{width:120px}
+.falaq-mark svg{display:block;width:100%;height:auto}
+.falaq-mark .falaq-horizon{stroke:var(--f-horizon)}
+.falaq-lang{display:inline-flex;border:1px solid var(--f-border);border-radius:999px;padding:3px;background:var(--f-card)}
+.falaq-lang a,.falaq-lang span{padding:4px 14px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--f-muted)}
+.falaq-lang span{background:var(--f-btn-bg);color:var(--f-btn-fg)}
+
+.falaq-lead{font-size:18px;color:var(--f-muted)!important}
+.falaq-meta{color:var(--f-muted)!important;font-size:15px;margin-bottom:0!important}
+
+.falaq-card{background:var(--f-card);border:1px solid var(--f-border);border-radius:24px;padding:24px 26px;margin:0 0 14px}
+.falaq-card p:last-child{margin-bottom:0}
+.falaq-card.highlight{background:var(--f-highlight)}
+.falaq-card ul{margin:0;padding-left:22px}
+.falaq-card li{margin:4px 0}
+.falaq-email{font-weight:500;overflow-wrap:anywhere}
+
+.falaq-btn{display:inline-block;margin-top:8px;padding:12px 28px;border-radius:999px;background:var(--f-btn-bg);color:var(--f-btn-fg)!important;font-weight:600;text-decoration:none!important}
+.falaq-btn:hover{filter:brightness(.95)}
+
+.falaq-foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--f-border);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+
+@media (max-width:480px){
+  .falaq-page{padding:28px 16px 56px}
+  .falaq-card{padding:20px}
+  .falaq-top{align-items:flex-start}
+}

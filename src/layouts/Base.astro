@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import home from '../data/home.json';
-export interface Props { title: string; description?: string; type?: 'website' | 'article'; image?: string; }
-const { title, description = 'Offensive-security writeups en portfolio van Said Alhazina.', type = 'website', image } = Astro.props;
+export interface Props { title: string; description?: string; type?: 'website' | 'article'; image?: string; lang?: 'nl' | 'en'; bodyClass?: string; }
+const { title, description = 'Offensive-security writeups en portfolio van Said Alhazina.', type = 'website', image, lang, bodyClass } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image || home.heroImage, Astro.site).href;
@@ -20,7 +20,7 @@ const isHome = path === '/';
 const isWriteups = path.startsWith('/writeups');
 ---
 <!doctype html>
-<html lang="nl">
+<html lang={lang ?? 'nl'} data-fixed-lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -34,15 +34,16 @@ const isWriteups = path.startsWith('/writeups');
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'nl_NL'} />
   <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
   {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <slot name="head" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
 </head>
-<body>
+<body class={bodyClass}>
   <header class="topnav-wrap">
     <nav class="topnav">
       <a href="/" class={isHome ? 'active' : ''} data-en="Home">Home</a>
@@ -91,7 +92,7 @@ const isWriteups = path.startsWith('/writeups');
         var lt = document.getElementById('langToggle');
         if (lt) lt.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
         root.setAttribute('lang', lang);
-        try { localStorage.setItem('pf_lang', lang); } catch (e) {}
+        if (!root.hasAttribute('data-fixed-lang')) try { localStorage.setItem('pf_lang', lang); } catch (e) {}
       }
       var lt = document.getElementById('langToggle');
       if (lt) lt.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLang(b.dataset.lang); });
@@ -102,7 +103,9 @@ const isWriteups = path.startsWith('/writeups');
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done).catch(done); } else { done(); }
       });
       try { var th = localStorage.getItem('pf_theme'); if (th) root.setAttribute('data-theme', th); } catch (e) {}
-      try { var lg = localStorage.getItem('pf_lang'); if (lg === 'en') setLang('en'); } catch (e) {}
+      var fixed = root.getAttribute('data-fixed-lang');
+      if (fixed) setLang(fixed);
+      else try { var lg = localStorage.getItem('pf_lang'); if (lg === 'en') setLang('en'); } catch (e) {}
     })();
   </script>
 </body>

@@ -1,0 +1,6 @@
+---
+// Inlines public/falaq-mark.svg so the horizon line can follow the site's light/dark toggle (see falaq.css).
+import { readFileSync } from 'node:fs';
+const svg = readFileSync(new URL('../../public/falaq-mark.svg', import.meta.url), 'utf8').trim();
+---
+<div class="falaq-mark" set:html={svg} />

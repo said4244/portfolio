@@ -1,0 +1,22 @@
+---
+import FalaqPage from '../layouts/FalaqPage.astro';
+import { privacy, EMAIL, type Lang } from '../data/falaq';
+const { lang } = Astro.props as { lang: Lang };
+const t = privacy[lang];
+---
+<FalaqPage lang={lang} page="privacy" title={t.metaTitle} description={t.metaDescription}>
+  <h1>{t.title}</h1>
+  <p class="falaq-meta">{t.updated}</p>
+
+  {t.sections.map((s, i) => (
+    <>
+      <h2>{s.h}</h2>
+      <section class={`falaq-card${i === 0 ? ' highlight' : ''}`}>
+        {s.p?.map((para) => <p>{para}</p>)}
+        {s.items?.map(([label, text]) => <p><strong>{label}</strong> {text}</p>)}
+        {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+        {s.email && <p><a class="falaq-email" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
+      </section>
+    </>
+  ))}
+</FalaqPage>

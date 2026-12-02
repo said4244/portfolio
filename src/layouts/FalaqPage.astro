@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+import FalaqMark from '../components/FalaqMark.astro';
+import { routes, type Lang } from '../data/falaq';
+import '../styles/falaq.css';
+
+export interface Props { lang: Lang; page: 'support' | 'privacy'; title: string; description: string; }
+const { lang, page, title, description } = Astro.props;
+const other: Lang = lang === 'nl' ? 'en' : 'nl';
+const abs = (p: string) => new URL(p, Astro.site).href;
+const otherPage = page === 'support' ? 'privacy' : 'support';
+const labels = {
+  nl: { support: 'Ondersteuning', privacy: 'Privacybeleid', switch: 'Taal' },
+  en: { support: 'Support', privacy: 'Privacy policy', switch: 'Language' },
+}[lang];
+---
+<Base title={title} description={description} lang={lang} bodyClass="falaq">
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="nl" href={abs(routes[page].nl)} />
+    <link rel="alternate" hreflang="en" href={abs(routes[page].en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(routes[page].nl)} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" />
+  </Fragment>
+  <div class="falaq-page">
+    <div class="falaq-top">
+      <FalaqMark />
+      <nav class="falaq-lang" aria-label={labels.switch}>
+        {lang === 'nl' ? <span aria-current="true">NL</span> : <a href={routes[page].nl} hreflang="nl" lang="nl">NL</a>}
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={routes[page].en} hreflang="en" lang="en">EN</a>}
+      </nav>
+    </div>
+    <slot />
+    <nav class="falaq-foot" aria-label="Falaq">
+      <a href={routes[otherPage][lang]}>{labels[otherPage]}</a>
+    </nav>
+  </div>
+</Base>

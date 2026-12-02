@@ -1,0 +1,25 @@
+---
+import FalaqPage from '../layouts/FalaqPage.astro';
+import { support, routes, EMAIL, type Lang } from '../data/falaq';
+const { lang } = Astro.props as { lang: Lang };
+const t = support[lang];
+---
+<FalaqPage lang={lang} page="support" title={t.metaTitle} description={t.metaDescription}>
+  <h1>{t.title}</h1>
+  <p class="falaq-lead">{t.intro}</p>
+
+  <h2>{t.contactHeading}</h2>
+  <section class="falaq-card highlight">
+    <p>{t.contactText} <a class="falaq-email" href={`mailto:${EMAIL}?subject=Falaq%20support`}>{EMAIL}</a>. {t.contactTextEnd}</p>
+    <a class="falaq-btn" href={`mailto:${EMAIL}?subject=Falaq%20support`}>{t.button}</a>
+  </section>
+
+  <h2>{t.faqHeading}</h2>
+  {t.faq.map(([q, a]) => (
+    <section class="falaq-card">
+      <h3>{q}</h3>
+      <p>{a}</p>
+    </section>
+  ))}
+  <p><a href={routes.privacy[lang]}>{t.privacyLink}</a></p>
+</FalaqPage>
